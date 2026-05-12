@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Up2Cloudflare</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+            background: #FAFAFA;
+            color: #1A1A2E;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .container { max-width: 440px; margin: 0 auto; padding: 20px; }
+        .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+        .header h1 { font-size: 18px; font-weight: 600; color: #1A1A2E; }
+        .settings-btn {
+            background: none; border: none; cursor: pointer;
+            padding: 8px; border-radius: 6px; color: #6B7280; transition: all .2s;
+        }
+        .settings-btn:hover { background: #F3F4F6; color: #1A1A2E; }
+        .upload-section {
+            background: #fff; border-radius: 12px; padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,.05); margin-bottom: 12px;
+        }
+        .upload-btn {
+            width: 100%; padding: 12px 24px; background: #5E6AD2; color: #fff;
+            border: none; border-radius: 8px; font-size: 14px; font-weight: 500;
+            cursor: pointer; transition: all .2s;
+        }
+        .upload-btn:hover { background: #4C58B8; }
+        .upload-btn:disabled { background: #E5E7EB; color: #9CA3AF; cursor: not-allowed; }
+        .progress-section { margin-top: 20px; }
+        .progress-header { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 13px; }
+        .progress-total-label { color: #6B7280; }
+        .progress-total-percent { color: #5E6AD2; font-weight: 600; }
+        .progress-bar { height: 4px; background: #E5E7EB; border-radius: 2px; overflow: hidden; margin-bottom: 16px; }
+        .progress-fill { height: 100%; background: #5E6AD2; border-radius: 2px; transition: width .3s ease; }
+        .file-list { max-height: 200px; overflow-y: auto; }
+        .file-item { display: flex; align-items: center; padding: 8px 0; border-bottom: 1px solid #F3F4F6; }
+        .file-item:last-child { border-bottom: none; }
+        .file-icon { width: 32px; height: 32px; background: #F3F4F6; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin-right: 12px; font-size: 12px; color: #6B7280; }
+        .file-info { flex: 1; min-width: 0; }
+        .file-name { font-size: 13px; color: #1A1A2E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .file-status { font-size: 12px; color: #6B7280; }
+        .file-progress { width: 60px; height: 3px; background: #E5E7EB; border-radius: 2px; overflow: hidden; margin-left: 12px; }
+        .file-progress-fill { height: 100%; background: #5E6AD2; transition: width .3s ease; }
+        .status-icon { width: 16px; height: 16px; margin-left: 8px; flex-shrink: 0; }
+        .status-success { color: #10B981; }
+        .status-error { color: #EF4444; }
+        .config-section { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.05); overflow: hidden; display: none; }
+        .config-section.active { display: block; }
+        .config-content { padding: 24px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group:last-child { margin-bottom: 0; }
+        label { display: block; margin-bottom: 6px; font-size: 13px; color: #6B7280; font-weight: 500; }
+        input {
+            width: 100%; padding: 10px 12px; border: 1px solid #E5E7EB;
+            border-radius: 8px; font-size: 14px; transition: all .2s;
+        }
+        input:focus { outline: none; border-color: #5E6AD2; box-shadow: 0 0 0 3px rgba(94,106,210,.1); }
+        .btn-group { display: flex; gap: 8px; margin-top: 20px; }
+        .btn { flex: 1; padding: 10px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all .2s; }
+        .btn-primary { background: #5E6AD2; color: #fff; }
+        .btn-primary:hover { background: #4C58B8; }
+        .btn-secondary { background: #F3F4F6; color: #6B7280; }
+        .btn-secondary:hover { background: #E5E7EB; }
+        .message { padding: 12px 16px; border-radius: 8px; margin-bottom: 12px; display: none; font-size: 13px; }
+        .message.active { display: block; }
+        .message-success { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+        .message-error { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script src="node_modules/preact/dist/preact.umd.js"></script>
+    <script src="js/plugin.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

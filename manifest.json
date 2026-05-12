@@ -1,0 +1,16 @@
+{
+    "id": "119f912f-ee7f-44c5-a3b4-4dda8be9e5ae",
+    "version": "1.0.0",
+    "platform": "all",
+    "arch": "all",
+    "name": "Up2Cloudflare",
+    "logo": "/logo.png",
+    "keywords": ["cloudflare", "r2", "upload", "上传", "存储桶"],
+    "devTools": false,
+    "main": {
+        "url": "index.html",
+        "width": 420,
+        "height": 520,
+        "resizable": false
+    }
+}
